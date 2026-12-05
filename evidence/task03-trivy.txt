@@ -1,0 +1,14 @@
+Без фильтра:
+HIGH	affected	46
+HIGH	fix_deferred	1
+HIGH	fixed	7
+Находки с доступным исправлением:
+CVE-2026-107494	libssl3t64	3.5.9-1~deb13u1	3.5.10-1~deb13u1
+CVE-2026-124709	libssl3t64	3.5.9-1~deb13u1	3.5.10-1~deb13u1
+CVE-2026-124851	libzstd1	1.5.7+dfsg-1	1.5.7+dfsg-1+deb13u1
+CVE-2026-107494	openssl	3.5.9-1~deb13u1	3.5.10-1~deb13u1
+CVE-2026-124709	openssl	3.5.9-1~deb13u1	3.5.10-1~deb13u1
+CVE-2026-107494	openssl-provider-legacy	3.5.9-1~deb13u1	3.5.10-1~deb13u1
+CVE-2026-124709	openssl-provider-legacy	3.5.9-1~deb13u1	3.5.10-1~deb13u1
+После обновления, CRITICAL,HIGH с ignore-unfixed:
+0

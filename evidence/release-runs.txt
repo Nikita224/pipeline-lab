@@ -1,0 +1,6 @@
+main	success	https://github.com/Nikita224/pipeline-lab/actions/runs/47542086164
+v0.1.0	success	https://github.com/Nikita224/pipeline-lab/actions/runs/47541997589
+v1.0.0	success	https://github.com/Nikita224/pipeline-lab/actions/runs/47541997733
+v1.0.1	success	https://github.com/Nikita224/pipeline-lab/actions/runs/47541997287
+JCR readiness: HEALTHY
+127.0.0.1:5432 - accepting connections

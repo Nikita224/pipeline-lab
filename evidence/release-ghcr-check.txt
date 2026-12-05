@@ -1,0 +1,20 @@
+
+Проверка образа GHCR:0.1.0
+{"status":"ok"}
+{"service":"demo-app","version":"0.1.0"}
+Время до ответа приложения: 6 с
+
+Проверка образа GHCR:1.0.0
+{"status":"ok"}
+{"service":"demo-app","version":"1.0.0"}
+Время до ответа приложения: 13 с
+
+Проверка образа GHCR:1.0.1
+{"status":"ok"}
+{"channel":"release","service":"demo-app","version":"1.0.1"}
+Время до ответа приложения: 14 с
+
+Проверка образа GHCR:1.0.0
+{"status":"ok"}
+{"service":"demo-app","version":"1.0.0"}
+Время до ответа приложения: 11 с

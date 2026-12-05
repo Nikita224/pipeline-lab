@@ -1,0 +1,10 @@
+47541346000	711c4956	failure	https://github.com/Nikita224/pipeline-lab/actions/runs/47541346000
+47541532080	d6f9a115	failure	https://github.com/Nikita224/pipeline-lab/actions/runs/47541532080
+lint-test	success
+docker	failure	Build image
+47541637831	7217a383	failure	https://github.com/Nikita224/pipeline-lab/actions/runs/47541637831
+lint-test	success
+docker	failure	Push image
+47541783731	7bfa2e8d	success	https://github.com/Nikita224/pipeline-lab/actions/runs/47541783731
+lint-test	success
+docker	success

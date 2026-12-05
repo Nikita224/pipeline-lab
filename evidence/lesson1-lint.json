@@ -1,0 +1,48 @@
+{
+  "jobs": [
+    {
+      "name": "lint-test",
+      "conclusion": "success",
+      "started_at": "2026-12-05T16:10:30Z",
+      "completed_at": "2026-12-05T16:10:45Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pip install -r app/requirements-dev.txt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run ruff check app",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run pytest app/tests -v",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}
