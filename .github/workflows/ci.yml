@@ -39,10 +39,13 @@ jobs:
           REF_NAME: ${{ github.ref_name }}
         run: |
           version="$GITHUB_SHA"
+          suffix=""
           if [[ "$REF_TYPE" == tag ]]; then
             version="${REF_NAME#v}"
+            suffix="-$REF_NAME"
           fi
-          printf 'value=%s\nimage=%s:sha-%s\n' "$version" "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          printf 'value=%s\nimage=%s:sha-%s%s\nsuffix=%s\n' \
+            "$version" "$IMAGE" "$GITHUB_SHA" "$suffix" "$suffix" >> "$GITHUB_OUTPUT"
       - name: Choose image tags
         id: meta
         uses: docker/metadata-action@v5
@@ -50,7 +53,7 @@ jobs:
           images: ${{ env.IMAGE }}
           flavor: latest=false
           tags: |
-            type=sha,format=long
+            type=sha,format=long,suffix=${{ steps.version.outputs.suffix }}
             type=semver,pattern={{version}}
             type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
       - name: Build image with layer cache
