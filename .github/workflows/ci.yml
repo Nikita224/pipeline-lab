@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [main, lab/smoke-failure]
+    branches: [main]
     tags: ['v*']
 permissions:
   contents: read
