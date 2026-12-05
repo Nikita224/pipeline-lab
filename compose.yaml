@@ -1,0 +1,54 @@
+name: hse-pipeline-dz3
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: artifactory
+      POSTGRES_DB: artifactory
+      POSTGRES_PASSWORD: ${JCR_DB_PASSWORD:?Set JCR_DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.75
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "artifactory", "-d", "artifactory"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  jcr:
+    image: releases-docker.jfrog.io/jfrog/artifactory-jcr:latest
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      JF_JFCONNECT_ENABLED: "false"
+      JF_SHARED_DATABASE_TYPE: postgresql
+      JF_SHARED_DATABASE_DRIVER: org.postgresql.Driver
+      JF_SHARED_DATABASE_URL: jdbc:postgresql://postgres:5432/artifactory
+      JF_SHARED_DATABASE_USERNAME: artifactory
+      JF_SHARED_DATABASE_PASSWORD: ${JCR_DB_PASSWORD:?Set JCR_DB_PASSWORD in .env}
+      JF_SHARED_EXTRAJAVAOPTS: "-Xms128m -Xmx512m"
+      JF_ARTIFACTORY_EXTRAJAVAOPTS: "-Xms256m -Xmx1024m"
+      JF_ACCESS_EXTRAJAVAOPTS: "-Xms128m -Xmx384m"
+      MALLOC_ARENA_MAX: "2"
+    ports:
+      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8082:8082"
+    volumes:
+      - jcr_data:/var/opt/jfrog/artifactory
+      - ./.runtime/master.key:/opt/jfrog/artifactory/var/etc/security/master.key:ro
+    mem_limit: 3500m
+    memswap_limit: 3500m
+    cpus: 2.5
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8082/router/api/v1/system/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+
+volumes:
+  postgres_data:
+  jcr_data:
