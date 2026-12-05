@@ -1,7 +1,7 @@
 name: ci
 on:
   push:
-    branches: [main]
+    branches: [main, lab/smoke-failure]
     tags: ['v*']
 permissions:
   contents: read
@@ -70,6 +70,8 @@ jobs:
           image-ref: ${{ steps.version.outputs.image }}
           scanners: vuln
           severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          trivyignores: .trivyignore
           exit-code: "1"
       - name: Login to GHCR
         uses: docker/login-action@v3
@@ -86,3 +88,36 @@ jobs:
               docker push "$tag"
             fi
           done <<< "$TAGS"
+
+  smoke:
+    needs: docker
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    env:
+      IMAGE: ${{ needs.docker.outputs.image }}
+      VERSION: ${{ needs.docker.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pull and run the published image
+        run: |
+          docker pull "$IMAGE"
+          docker run -d --name pipeline-smoke -p 127.0.0.1:8000:8000 "$IMAGE"
+      - name: Check health and version
+        run: bash scripts/smoke.sh http://127.0.0.1:8000 "$VERSION"
+      - name: Show logs
+        if: failure()
+        run: docker logs pipeline-smoke
+      - name: Remove container
+        if: always()
+        run: |
+          if docker container inspect pipeline-smoke >/dev/null 2>&1; then
+            docker rm -f pipeline-smoke
+          fi

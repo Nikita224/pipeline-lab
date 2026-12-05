@@ -1,0 +1,10 @@
+name: hse-pipeline-deploy
+services:
+  app:
+    image: localhost:8081/docker-release-local/pipeline-lab:${APP_TAG:-1.0.0}
+    ports:
+      - "127.0.0.1:8080:8000"
+    restart: unless-stopped
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 0.5
